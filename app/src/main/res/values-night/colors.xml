@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand / Material 3 dark palette -->
+    <color name="primary">#A9C4FF</color>
+    <color name="on_primary">#0A2A66</color>
+    <color name="primary_container">#1E428F</color>
+    <color name="on_primary_container">#D9E4FF</color>
+    <color name="secondary">#7EDBB8</color>
+    <color name="on_secondary">#003825</color>
+    <color name="secondary_container">#0B5A44</color>
+    <color name="on_secondary_container">#C0F3DF</color>
+    <color name="tertiary">#FFBE7A</color>
+    <color name="on_tertiary">#472A00</color>
+    <color name="tertiary_container">#6A4100</color>
+    <color name="on_tertiary_container">#FFE0BD</color>
+    <color name="error">#FFB4AB</color>
+    <color name="on_error">#690005</color>
+    <color name="background">#0D1320</color>
+    <color name="on_background">#E4EAF6</color>
+    <color name="surface">#0D1320</color>
+    <color name="on_surface">#E4EAF6</color>
+    <color name="surface_variant">#1E2A40</color>
+    <color name="on_surface_variant">#B3BFD8</color>
+    <color name="outline">#8996B3</color>
+    <color name="outline_variant">#2B3750</color>
+
+    <!-- Surfaces and accents used by the screens -->
+    <color name="surface_card">#151F32</color>
+    <color name="card_stroke">#27344E</color>
+    <color name="selector_bg">#1B2740</color>
+    <color name="pill_bg">#1E2A40</color>
+    <color name="pill_warning_bg">#4D3300</color>
+    <color name="pill_warning_text">#FFD9A8</color>
+    <color name="log_bg">#121B2C</color>
+    <color name="icon_muted">#A9B6D2</color>
+    <color name="ripple">#33A9C4FF</color>
+</resources>

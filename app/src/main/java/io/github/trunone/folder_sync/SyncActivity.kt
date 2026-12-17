@@ -5,6 +5,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.view.View
 import android.widget.Button
 import android.widget.ScrollView
 import android.widget.TextView
@@ -16,21 +17,26 @@ import androidx.documentfile.provider.DocumentFile
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import com.google.android.material.chip.Chip
+import com.google.android.material.progressindicator.LinearProgressIndicator
 import com.google.android.material.textfield.TextInputEditText
 import kotlinx.coroutines.launch
 import java.util.UUID
 
 class SyncActivity : AppCompatActivity() {
 
-    private lateinit var btnSource: Button
+    private lateinit var btnBack: View
+    private lateinit var tvTitle: TextView
+    private lateinit var btnSource: View
     private lateinit var tvSourcePath: TextView
-    private lateinit var btnDest: Button
+    private lateinit var btnDest: View
     private lateinit var tvDestPath: TextView
     private lateinit var etRsyncArgs: TextInputEditText
     private lateinit var btnSync: Button
     private lateinit var btnCancel: Button
     private lateinit var tvCurrentFile: TextView
     private lateinit var tvLog: TextView
+    private lateinit var progressBar: LinearProgressIndicator
     private lateinit var scrollView: ScrollView
     private lateinit var btnSave: Button
 
@@ -74,6 +80,8 @@ class SyncActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_sync)
 
+        btnBack = findViewById(R.id.btn_back)
+        tvTitle = findViewById(R.id.tv_title)
         btnSource = findViewById(R.id.btn_source)
         tvSourcePath = findViewById(R.id.tv_source_path)
         btnDest = findViewById(R.id.btn_dest)
@@ -83,8 +91,29 @@ class SyncActivity : AppCompatActivity() {
         btnCancel = findViewById(R.id.btn_cancel)
         tvCurrentFile = findViewById(R.id.tv_current_file)
         tvLog = findViewById(R.id.tv_log)
+        progressBar = findViewById(R.id.progress_bar)
         scrollView = findViewById(R.id.scrollView)
         btnSave = findViewById(R.id.btn_save)
+
+        // Keep initial focus off the arguments field so the keyboard does not pop up on open.
+        scrollView.post {
+            etRsyncArgs.clearFocus()
+            tvTitle.requestFocus()
+        }
+
+        btnBack.setOnClickListener {
+            onBackPressedDispatcher.onBackPressed()
+        }
+
+        findViewById<Chip>(R.id.chip_standard).setOnClickListener {
+            applyPreset(ARGS_STANDARD)
+        }
+        findViewById<Chip>(R.id.chip_mirror).setOnClickListener {
+            applyPreset(ARGS_MIRROR)
+        }
+        findViewById<Chip>(R.id.chip_checksum).setOnClickListener {
+            applyPreset(ARGS_CHECKSUM)
+        }
 
         btnSource.setOnClickListener {
             selectSourceLauncher.launch(null)
@@ -155,8 +184,11 @@ class SyncActivity : AppCompatActivity() {
 
     private fun render(state: SyncState) {
         tvLog.text = state.logText.ifEmpty { getString(R.string.logs_default) }
-        scrollView.post {
-            scrollView.fullScroll(ScrollView.FOCUS_DOWN)
+        if (state.running) {
+            // Follow the log while a sync is running without jumping around while editing.
+            scrollView.post {
+                scrollView.fullScroll(ScrollView.FOCUS_DOWN)
+            }
         }
 
         tvCurrentFile.text = when {
@@ -167,13 +199,40 @@ class SyncActivity : AppCompatActivity() {
             else -> getString(R.string.current_file_initial)
         }
 
+        val percent = state.currentFile?.let { parsePercent(it) }
+        when {
+            state.running && percent == null -> progressBar.isIndeterminate = true
+            state.running -> {
+                progressBar.isIndeterminate = false
+                progressBar.setProgressCompat(percent ?: 0, true)
+            }
+            state.finished && state.success -> {
+                progressBar.isIndeterminate = false
+                progressBar.setProgressCompat(100, true)
+            }
+            else -> {
+                progressBar.isIndeterminate = false
+                progressBar.setProgressCompat(0, false)
+            }
+        }
+
         btnSync.isEnabled = !state.running
         btnCancel.isEnabled = state.running
+    }
+
+    private fun applyPreset(args: String) {
+        etRsyncArgs.setText(args)
+        etRsyncArgs.setSelection(etRsyncArgs.text?.length ?: 0)
+    }
+
+    private fun parsePercent(text: String): Int? {
+        return PERCENT_REGEX.find(text)?.groupValues?.get(1)?.toIntOrNull()?.coerceIn(0, 100)
     }
 
     private fun loadSyncPair(id: String, logLoaded: Boolean) {
         val pair = SyncPairRepository.getSyncPair(this, id)
         if (pair != null) {
+            tvTitle.setText(R.string.title_edit_pair)
             sourceUri = pair.sourceUri.toUri()
             destUri = pair.destUri.toUri()
 
@@ -318,5 +377,9 @@ class SyncActivity : AppCompatActivity() {
         private const val STATE_SOURCE_URI = "state_source_uri"
         private const val STATE_DEST_URI = "state_dest_uri"
         private const val STATE_PAIR_ID = "state_pair_id"
+        private val PERCENT_REGEX = Regex("(\\d{1,3})%")
+        private const val ARGS_STANDARD = "-av --progress"
+        private const val ARGS_MIRROR = "-av --progress --delete"
+        private const val ARGS_CHECKSUM = "-av --progress -c"
     }
 }

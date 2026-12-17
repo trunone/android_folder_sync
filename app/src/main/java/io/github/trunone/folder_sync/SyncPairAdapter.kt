@@ -1,12 +1,15 @@
 package io.github.trunone.folder_sync
 
 import android.content.Context
+import android.content.res.ColorStateList
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageButton
 import android.widget.TextView
+import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
+import androidx.core.view.ViewCompat
 import androidx.documentfile.provider.DocumentFile
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
@@ -21,6 +24,7 @@ class SyncPairAdapter(
         val tvName: TextView = view.findViewById(R.id.tv_name)
         val tvSource: TextView = view.findViewById(R.id.tv_source)
         val tvDest: TextView = view.findViewById(R.id.tv_dest)
+        val tvArgs: TextView = view.findViewById(R.id.tv_args)
         val btnDelete: ImageButton = view.findViewById(R.id.btn_delete)
     }
 
@@ -33,9 +37,28 @@ class SyncPairAdapter(
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val pair = pairs[position]
         val context = holder.itemView.context
-        holder.tvName.text = pair.name
-        holder.tvSource.text = context.getString(R.string.source_label, displayPath(context, pair.sourceUri))
-        holder.tvDest.text = context.getString(R.string.dest_label, displayPath(context, pair.destUri))
+        holder.tvName.text = pair.name.replace(" -> ", " \u2192 ")
+        holder.tvSource.text = displayPath(context, pair.sourceUri)
+        holder.tvDest.text = displayPath(context, pair.destUri)
+
+        val args = pair.rsyncArgs.ifBlank { context.getString(R.string.default_rsync_args) }
+        val deletesExtraFiles = runCatching {
+            SyncLogic.isDeleteRequested(SyncLogic.tokenizeArgs(args))
+        }.getOrDefault(false)
+        holder.tvArgs.text = context.getString(
+            if (deletesExtraFiles) R.string.options_summary_delete else R.string.options_summary,
+            args
+        )
+        val backgroundColor = ContextCompat.getColor(
+            context,
+            if (deletesExtraFiles) R.color.pill_warning_bg else R.color.pill_bg
+        )
+        val textColor = ContextCompat.getColor(
+            context,
+            if (deletesExtraFiles) R.color.pill_warning_text else R.color.on_surface_variant
+        )
+        ViewCompat.setBackgroundTintList(holder.tvArgs, ColorStateList.valueOf(backgroundColor))
+        holder.tvArgs.setTextColor(textColor)
 
         holder.itemView.setOnClickListener { onItemClick(pair) }
         holder.btnDelete.setOnClickListener { onDeleteClick(pair) }

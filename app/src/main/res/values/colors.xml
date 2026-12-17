@@ -1,9 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="purple_500">#FF6200EE</color>
-    <color name="purple_700">#FF3700B3</color>
-    <color name="teal_200">#FF03DAC5</color>
-    <color name="teal_700">#FF018786</color>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <!-- Brand / Material 3 light palette -->
+    <color name="primary">#2F62E0</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="primary_container">#DCE6FF</color>
+    <color name="on_primary_container">#0B2A6F</color>
+    <color name="secondary">#0E8F6E</color>
+    <color name="on_secondary">#FFFFFF</color>
+    <color name="secondary_container">#C4F2E1</color>
+    <color name="on_secondary_container">#00382A</color>
+    <color name="tertiary">#A45A00</color>
+    <color name="on_tertiary">#FFFFFF</color>
+    <color name="tertiary_container">#FFE2BF</color>
+    <color name="on_tertiary_container">#3E2500</color>
+    <color name="error">#BA1A1A</color>
+    <color name="on_error">#FFFFFF</color>
+    <color name="background">#F7F8FD</color>
+    <color name="on_background">#131A2A</color>
+    <color name="surface">#F7F8FD</color>
+    <color name="on_surface">#131A2A</color>
+    <color name="surface_variant">#E9EDF7</color>
+    <color name="on_surface_variant">#4B5670</color>
+    <color name="outline">#7B87A3</color>
+    <color name="outline_variant">#CDD5E6</color>
+
+    <!-- Surfaces and accents used by the screens -->
+    <color name="surface_card">#FFFFFF</color>
+    <color name="card_stroke">#DFE6F3</color>
+    <color name="selector_bg">#EEF2FB</color>
+    <color name="pill_bg">#EBF0FA</color>
+    <color name="pill_warning_bg">#FFE7C7</color>
+    <color name="pill_warning_text">#6B3A00</color>
+    <color name="log_bg">#F0F3FB</color>
+    <color name="icon_muted">#5B6884</color>
+    <color name="ripple">#1F2F62E0</color>
 </resources>

@@ -1,27 +1,53 @@
-<resources tools:ignore="TypographyDashes" xmlns:tools="http://schemas.android.com/tools">
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="TypographyDashes">
     <string name="app_name">FolderSync</string>
-    <string name="save_pair">Save Pair</string>
-    <string name="select_source">Select Source</string>
-    <string name="no_source_selected">No source selected</string>
-    <string name="select_destination">Select Destination</string>
-    <string name="no_destination_selected">No destination selected</string>
-    <string name="rsync_arguments">Rsync Arguments</string>
+
+    <!-- Main screen -->
+    <string name="main_title">FolderSync</string>
+    <string name="main_subtitle">Keep folders in sync on this device</string>
+    <string name="new_pair">New pair</string>
+    <string name="empty_title">No sync pairs yet</string>
+    <string name="empty_message">Pick a source folder and a destination folder — FolderSync keeps them in step.</string>
+    <string name="empty_add">Create your first pair</string>
+    <string name="delete_pair_title">Remove this sync pair?</string>
+    <string name="delete_pair_message">This only removes the saved shortcut (%1$s). Your files are not touched.</string>
+    <string name="remove">Remove</string>
+
+    <!-- Sync pair card -->
+    <string name="source_caption">Source</string>
+    <string name="dest_caption">Destination</string>
+    <string name="options_summary">Options: %1$s</string>
+    <string name="options_summary_delete">Deletes extra files: %1$s</string>
+    <string name="delete_sync_pair">Delete sync pair</string>
+
+    <!-- Pair editor / sync screen -->
+    <string name="back">Back</string>
+    <string name="title_new_pair">New sync pair</string>
+    <string name="title_edit_pair">Edit sync pair</string>
+    <string name="pair_subtitle">Sync two folders with rsync.</string>
+    <string name="save">Save</string>
+    <string name="folders_title">Folders</string>
+    <string name="source_folder">Source folder</string>
+    <string name="destination_folder">Destination folder</string>
+    <string name="no_source_selected">Tap to choose a folder</string>
+    <string name="no_destination_selected">Tap to choose a folder</string>
+    <string name="syncs_into">syncs into</string>
+    <string name="options_title">Sync options</string>
+    <string name="options_helper">Rsync flags for this pair. Tap a preset or fine-tune the arguments.</string>
+    <string name="preset_standard">Standard</string>
+    <string name="preset_mirror">Mirror · deletes extras</string>
+    <string name="preset_checksum">Checksums (-c)</string>
+    <string name="rsync_arguments">rsync arguments</string>
     <string name="default_rsync_args">-av --progress</string>
     <string name="start_sync">Start Sync</string>
     <string name="cancel_sync">Cancel</string>
-    <string name="current_file_initial">Current File: </string>
-    <string name="current_file_done">Current File: Done</string>
-    <string name="current_file_failed">Current File: Failed</string>
-    <string name="current_file_cancelled">Current File: Cancelled</string>
-    <string name="logs_default">Logs will appear here…</string>
-    <string name="sync_pair_name">Sync Pair Name</string>
-    <string name="source_label">Source: %1$s</string>
-    <string name="dest_label">Dest: %1$s</string>
-    <string name="source_sample">Source: /path/to/source</string>
-    <string name="dest_sample">Dest: /path/to/dest</string>
-    <string name="add_sync_pair">Add sync pair</string>
-    <string name="delete_sync_pair">Delete sync pair</string>
+    <string name="progress_title">Progress</string>
+    <string name="log_title">Activity log</string>
+    <string name="current_file_initial">Ready to sync</string>
+    <string name="current_file_done">Sync complete</string>
+    <string name="current_file_failed">Sync failed</string>
+    <string name="current_file_cancelled">Sync cancelled</string>
+    <string name="logs_default">Your sync activity will appear here.</string>
     <string name="delete_warning_title">Delete extra files?</string>
-    <string name="delete_warning_message">The rsync arguments include --delete. Files in the destination that do not exist in the source will be deleted. Continue?</string>
+    <string name="delete_warning_message">Your rsync options include --delete. Files in the destination that aren\'t in the source will be removed. Continue?</string>
     <string name="run_anyway">Continue</string>
 </resources>

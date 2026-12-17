@@ -4,16 +4,20 @@ import android.Manifest
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
+import android.view.View
+import android.widget.Button
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.google.android.material.floatingactionbutton.FloatingActionButton
+import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var rvSyncPairs: RecyclerView
-    private lateinit var fabAdd: FloatingActionButton
+    private lateinit var fabAdd: ExtendedFloatingActionButton
+    private lateinit var emptyState: View
     private lateinit var adapter: SyncPairAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -26,6 +30,7 @@ class MainActivity : AppCompatActivity() {
 
         rvSyncPairs = findViewById(R.id.rv_sync_pairs)
         fabAdd = findViewById(R.id.fab_add)
+        emptyState = findViewById(R.id.empty_state)
 
         adapter = SyncPairAdapter(emptyList(), { pair ->
             // On Item Click
@@ -34,17 +39,17 @@ class MainActivity : AppCompatActivity() {
             startActivity(intent)
         }, { pair ->
             // On Delete Click
-            SyncPairRepository.deleteSyncPair(this, pair.id)
-            refreshList()
+            confirmDelete(pair)
         })
 
         rvSyncPairs.layoutManager = LinearLayoutManager(this)
         rvSyncPairs.adapter = adapter
 
-        fabAdd.setOnClickListener {
-            val intent = Intent(this, SyncActivity::class.java)
-            startActivity(intent)
+        val addClickListener = View.OnClickListener {
+            startActivity(Intent(this, SyncActivity::class.java))
         }
+        fabAdd.setOnClickListener(addClickListener)
+        findViewById<Button>(R.id.btn_empty_add).setOnClickListener(addClickListener)
     }
 
     override fun onResume() {
@@ -52,9 +57,26 @@ class MainActivity : AppCompatActivity() {
         refreshList()
     }
 
+    private fun confirmDelete(pair: SyncPair) {
+        val displayName = pair.name.replace(" -> ", " \u2192 ")
+        AlertDialog.Builder(this)
+            .setTitle(R.string.delete_pair_title)
+            .setMessage(getString(R.string.delete_pair_message, displayName))
+            .setPositiveButton(R.string.remove) { _, _ ->
+                SyncPairRepository.deleteSyncPair(this, pair.id)
+                refreshList()
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+    }
+
     private fun refreshList() {
         val list = SyncPairRepository.getAllSyncPairs(this)
         adapter.updateList(list)
+        val isEmpty = list.isEmpty()
+        emptyState.visibility = if (isEmpty) View.VISIBLE else View.GONE
+        rvSyncPairs.visibility = if (isEmpty) View.GONE else View.VISIBLE
+        fabAdd.visibility = if (isEmpty) View.GONE else View.VISIBLE
     }
 
     private fun checkPermissions() {
