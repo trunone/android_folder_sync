@@ -1,3 +1,9 @@
 <resources tools:ignore="TypographyDashes" xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">FolderSync</string>
+    <string name="sync_pair_name">Sync Pair Name</string>
+    <string name="source_label">Source: %1$s</string>
+    <string name="dest_label">Dest: %1$s</string>
+    <string name="source_sample">Source: /path/to/source</string>
+    <string name="dest_sample">Dest: /path/to/dest</string>
+    <string name="delete_sync_pair">Delete sync pair</string>
 </resources>
